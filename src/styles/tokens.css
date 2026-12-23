@@ -65,7 +65,7 @@
   --font-sans:
     var(--font-carlito), var(--font-noto-kr), "Noto Sans KR", "Apple SD Gothic Neo",
     "Malgun Gothic", sans-serif;
-  --font-serif: var(--font-caladea), var(--font-gowun), "Batang", serif;
+  --font-serif: var(--font-caladea), var(--font-gowun), var(--font-gowun-rest), "Batang", serif;
   --font-display: var(--font-zcool), var(--font-caladea), serif;
 
   /* 선택 강조색 (하루 느낌 선택 등) */

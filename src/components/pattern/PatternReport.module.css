@@ -333,7 +333,7 @@
 /* 고른 활동: 따옴표 + 굵게 */
 .panelKeyword {
   display: inline-block;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: no-preference) {
