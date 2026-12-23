@@ -1,8 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
-import { QuickRecord } from "@/components/home/member/QuickRecord";
-import { RecordSheet, RecordSheetContext } from "./RecordSheet";
+import { RecordSheet, RecordSheetContext, RecordSheetHead } from "./RecordSheet";
+
+// 기록 폼은 시트를 열 때 불러온다 (첫 화면 스크립트에서 뺀다). 불러오는 동안에는 시트 머리만 보인다
+const QuickRecord = dynamic(
+  () => import("@/components/home/member/QuickRecord").then((module) => module.QuickRecord),
+  { loading: () => <RecordSheetHead /> },
+);
 
 type RecordSheetProviderProps = {
   children: ReactNode;

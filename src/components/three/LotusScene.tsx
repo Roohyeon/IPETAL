@@ -307,6 +307,8 @@ function Lotus({
   const pivot = useRef<THREE.Group>(null);
   const model = useRef<THREE.Group>(null);
   const ready = useRef(false);
+  /** 셰이더 준비 상태: 준비 전에는 꽃을 그리지 않는다 */
+  const shaders = useRef<"idle" | "compiling" | "done">("idle");
 
   useFrame((state, delta) => {
     const g = pivot.current;
@@ -314,6 +316,20 @@ function Lotus({
     if (g && m) {
       styleMaterials(m);
       const drops = budDropsOf(m);
+
+      // 셰이더를 바로 쓰면 컴파일이 끝날 때까지 화면이 멈춘다.
+      // 브라우저가 뒤에서 컴파일하게 맡기고, 끝난 뒤 첫 장면을 그린다.
+      if (shaders.current === "idle") {
+        shaders.current = "compiling";
+        g.visible = false;
+        const done = () => {
+          shaders.current = "done";
+        };
+        // 실패해도 꽃은 보여 준다 (그때는 예전처럼 그리면서 컴파일)
+        state.gl.compileAsync(g, state.camera, state.scene).then(done, done);
+      }
+      if (shaders.current !== "done") return;
+      g.visible = true;
 
       const value = THREE.MathUtils.clamp(bloom.get(), 0, 1);
       const [w33, w66, w100] = bloomWeights(value);

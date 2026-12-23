@@ -100,13 +100,11 @@ export function Hero() {
     };
   }, [animate, isDesktop, use3D, noFallback, threeReady, p, scrollYProgress]);
 
-  // 3D는 첫 화면이 다 그려지고 브라우저가 한가할 때 불러온다 (그동안은 이미지로 진행)
+  // 3D는 첫 화면이 다 그려지고 브라우저가 한가할 때 불러온다 (엔진·모델이 첫 화면 로딩과 겹치지 않게)
   useEffect(() => {
     if (!use3D) return;
     let idleId: number | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    // 대체 이미지 없이 3D를 기다리므로 바로 불러온다 (아래 show3D)
-    if (noFallback) return;
     const schedule = () => {
       timer = setTimeout(() => {
         if ("requestIdleCallback" in window) {
@@ -123,9 +121,9 @@ export function Hero() {
       if (timer) clearTimeout(timer);
       if (idleId !== undefined) window.cancelIdleCallback(idleId);
     };
-  }, [use3D, noFallback]);
+  }, [use3D]);
 
-  const show3D = use3D && (load3D || noFallback);
+  const show3D = use3D && load3D;
 
   // 연꽃이 사라진 뒤에는 3D 렌더링을 멈춘다
   useMotionValueEvent(p, "change", (value) => setFlowerVisible(value < 0.72));
@@ -211,6 +209,8 @@ export function Hero() {
               alt=""
               fill
               preload
+              // 첫 화면에서 가장 큰 그림(LCP)이라 스크립트·글꼴보다 먼저 받는다
+              fetchPriority="high"
               sizes="100vw"
               className={styles.bg}
             />
