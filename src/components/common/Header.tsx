@@ -10,7 +10,7 @@ import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
 
 const MEMBER_NAV = [
-  { href: ROUTES.home, label: "홈", match: (path: string) => path === "/" },
+  { href: ROUTES.memberHome, label: "홈", match: (path: string) => path === "/" },
   { href: ROUTES.todayRecord, label: "오늘 기록", match: () => false },
   { href: ROUTES.garden, label: "나의 정원", match: (path: string) => path.startsWith("/garden") },
   {
@@ -86,7 +86,7 @@ export function Header({ variant }: { variant: "guest" | "member" }) {
       <div className={styles.spacer} aria-hidden="true" />
       <header className={styles.header} data-over-hero={overHero || undefined}>
         <div className={styles.inner}>
-          <Logo />
+          <Logo href={variant === "member" ? ROUTES.memberHome : ROUTES.home} />
 
           {variant === "guest" ? (
             <>
@@ -137,7 +137,7 @@ export function Header({ variant }: { variant: "guest" | "member" }) {
               <div className={styles.actions}>
                 {/* 사람 아이콘: 마이페이지 (로그아웃은 마이페이지에서) */}
                 <Link
-                  href={ROUTES.my}
+                  href={ROUTES.memberMy}
                   className={styles.profile}
                   aria-current={pathname.startsWith("/my") ? "page" : undefined}
                 >

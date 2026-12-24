@@ -52,7 +52,7 @@ export function MemberShell({ children, today, sheetContent }: MemberShellProps)
         <div className={styles.desktopOnly}>
           <Footer variant="simple" />
         </div>
-        <MobileTabBar showOnTablet />
+        <MobileTabBar showOnTablet member />
       </div>
     </RecordSheetProvider>
   );
