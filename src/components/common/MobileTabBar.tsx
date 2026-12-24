@@ -10,13 +10,16 @@ import styles from "./MobileTabBar.module.css";
 type MobileTabBarProps = {
   /** 태블릿에서도 보일지 (로그인 후 화면) */
   showOnTablet?: boolean;
+  /** 로그인 후 화면인지 */
+  member?: boolean;
   /** 기록 시트가 없는 화면에서 + 버튼의 이동 위치 */
   recordHref?: string;
 };
 
 export function MobileTabBar({
   showOnTablet = false,
-  recordHref = ROUTES.todayRecord,
+  member = false,
+  recordHref = member ? ROUTES.todayRecord : "/#today",
 }: MobileTabBarProps) {
   // 기록 시트가 있으면 + 버튼은 이동 대신 시트를 연다
   const onRecord = useOpenRecordSheet();
@@ -27,7 +30,11 @@ export function MobileTabBar({
     <nav className={`${styles.bar} ${showOnTablet ? styles.tablet : ""}`} aria-label="하단 메뉴">
       <ul className={styles.list}>
         <li>
-          <Link href={ROUTES.home} className={styles.item} aria-current={current(pathname === "/")}>
+          <Link
+            href={member ? ROUTES.memberHome : ROUTES.home}
+            className={styles.item}
+            aria-current={current(pathname === "/")}
+          >
             <HomeIcon size={26} />
             <span>홈</span>
           </Link>
@@ -76,7 +83,7 @@ export function MobileTabBar({
         </li>
         <li>
           <Link
-            href={ROUTES.my}
+            href={member ? ROUTES.memberMy : ROUTES.my}
             className={styles.item}
             aria-current={current(pathname.startsWith("/my"))}
           >

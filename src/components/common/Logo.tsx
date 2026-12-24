@@ -5,10 +5,11 @@ import styles from "./Logo.module.css";
 type LogoProps = {
   /** 링크 없이 표시만 (푸터 등) */
   asLink?: boolean;
+  href?: string;
   className?: string;
 };
 
-export function Logo({ asLink = true, className }: LogoProps) {
+export function Logo({ asLink = true, href = "/", className }: LogoProps) {
   const content = (
     <>
       <Image
@@ -28,7 +29,7 @@ export function Logo({ asLink = true, className }: LogoProps) {
   }
 
   return (
-    <Link href="/" className={`${styles.logo} ${className ?? ""}`} aria-label="IPETAL 홈">
+    <Link href={href} className={`${styles.logo} ${className ?? ""}`} aria-label="IPETAL 홈">
       {content}
     </Link>
   );

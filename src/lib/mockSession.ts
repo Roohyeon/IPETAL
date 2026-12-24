@@ -16,14 +16,19 @@ export const DEMO_LOGIN_COOKIE = "ipetal_demo";
 /**
  * 가짜 세션. 실제 로그인 기능이 아니다.
  * 개발 환경에서만 ?view=guest | member | member-done 으로 화면을 바꿔 볼 수 있다.
+ * 쿠키가 막힌 곳에서는 주소의 ?demo=1 로 로그인 상태를 이어 간다.
  * 그 밖에는 로그인 화면의 체험 로그인 쿠키(DEMO_LOGIN_COOKIE)가 있으면 로그인 후, 없으면 로그인 전 화면.
  */
-export function getMockSession(view: string | string[] | undefined, demoLogin?: string): Session {
+export function getMockSession(
+  view: string | string[] | undefined,
+  demoLogin?: string,
+  demo?: string | string[],
+): Session {
   const requested = typeof view === "string" ? view : undefined;
   const effective: View =
     process.env.NODE_ENV === "development" && isView(requested)
       ? requested
-      : demoLogin === "member"
+      : demoLogin === "member" || demo === "1"
         ? "member"
         : "guest";
 

@@ -9,9 +9,9 @@ type PageProps = {
 };
 
 export default async function HomePage({ searchParams }: PageProps) {
-  const { view } = await searchParams;
+  const { view, demo } = await searchParams;
   const demoLogin = (await cookies()).get(DEMO_LOGIN_COOKIE)?.value;
-  const session = getMockSession(view, demoLogin);
+  const session = getMockSession(view, demoLogin, demo);
 
   if (session.status === "guest") {
     return <GuestHome />;

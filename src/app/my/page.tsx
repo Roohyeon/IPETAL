@@ -11,8 +11,8 @@ export const metadata: Metadata = { title: "마이페이지 — IPETAL" };
 
 /** 마이페이지: 내 정보 · 지금까지 모은 꽃잎 · 바로가기 · 로그아웃 (로그인 전이면 로그인 화면으로) */
 export default async function MyPageRoute({ searchParams }: PageProps<"/my">) {
-  const { view } = await searchParams;
-  const session = getMockSession(view, (await cookies()).get(DEMO_LOGIN_COOKIE)?.value);
+  const { view, demo } = await searchParams;
+  const session = getMockSession(view, (await cookies()).get(DEMO_LOGIN_COOKIE)?.value, demo);
   if (session.status === "guest") redirect(ROUTES.login);
 
   const today = toDateKey();
